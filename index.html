@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Child Safety Standards – Collecttify</title>
+  <meta name="description" content="Official Child Safety Standards and CSAE Zero-Tolerance Policy for Collecttify (com.bahydev.collecttify)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-soft: #111827;
+      --card: #1e293b;
+      --card-border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --danger: #f43f5e;
+      --danger-soft: rgba(244, 63, 94, 0.12);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.12);
+      --radius: 16px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.12), transparent 35%),
+                  radial-gradient(circle at top right, rgba(99, 102, 241, 0.10), transparent 35%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      padding: 32px 16px 64px;
+    }
+
+    html[dir="rtl"] body {
+      font-family: 'Cairo', 'Inter', system-ui, sans-serif;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid var(--card-border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #0b1120;
+    }
+
+    /* Hero Card */
+    .hero {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 40px 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.08), transparent 60%);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--success-soft);
+      color: var(--success);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      max-width: 680px;
+      margin-bottom: 26px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .meta-item {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .meta-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    html[dir="rtl"] .meta-label {
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .meta-value {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .meta-value a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .meta-value a:hover {
+      text-decoration: underline;
+    }
+
+    /* Section Cards */
+    .card {
+      background: rgba(30, 41, 59, 0.78);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(8px);
+    }
+
+    .card-danger {
+      border-color: rgba(244, 63, 94, 0.35);
+      background: linear-gradient(145deg, rgba(244, 63, 94, 0.08), rgba(30, 41, 59, 0.85));
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .card-danger .num {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    p {
+      color: #cbd5e1;
+      margin-bottom: 12px;
+      font-size: 0.97rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      padding-inline-start: 22px;
+      color: #cbd5e1;
+      font-size: 0.96rem;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--card-border);
+      color: #e2e8f0;
+    }
+
+    .pill.ok {
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+    }
+
+    /* Contact Box */
+    .contact-box {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #0b1120;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 11px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    code {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--card-border);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.88em;
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--card-border);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Language Toggle Visibility */
+    [data-lang="ar"] {
+      display: none;
+    }
+
+    html[dir="rtl"] [data-lang="en"] {
+      display: none;
+    }
+
+    html[dir="rtl"] [data-lang="ar"] {
+      display: block;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 28px 20px;
+      }
+      .card {
+        padding: 22px 18px;
+      }
+      .contact-box {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Bar -->
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Collecttify • Legal & Safety</span>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language Switcher">
+        <button class="lang-btn active" id="btn-en" onclick="setLang('en')">English</button>
+        <button class="lang-btn" id="btn-ar" onclick="setLang('ar')">العربية</button>
+      </div>
+    </div>
+
+    <!-- ENGLISH CONTENT -->
+    <main data-lang="en">
+      <section class="hero">
+        <div class="badge">● Zero-Tolerance Policy • CSAE / CSAM</div>
+        <h1>Child Safety Standards – Collecttify</h1>
+        <p class="subtitle">
+          Official child safety statement and compliance notice for <strong>Collecttify</strong>, a lightweight WebView-based directory providing quick access to 15 social media platforms without collecting or storing personal user data.
+        </p>
+
+        <div class="meta-grid">
+          <div class="meta-item">
+            <div class="meta-label">Application Name</div>
+            <div class="meta-value">Collecttify</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Package Name</div>
+            <div class="meta-value"><code>com.bahydev.collecttify</code></div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Last Updated</div>
+            <div class="meta-value">December 17, 2026</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Contact Email</div>
+            <div class="meta-value"><a href="mailto:dev.bahy1@gmail.com">dev.bahy1@gmail.com</a></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">1</span> Overview & Purpose</h2>
+        <p>
+          <strong>Collecttify</strong> is a lightweight WebView-based gateway application that organizes 15 social media websites as convenient shortcut icons within a single interface.
+        </p>
+        <p>
+          The application does <strong>not</strong> host its own user accounts, social feeds, messaging systems, or user-generated content infrastructure on developer servers. Aside from the standard network permission required to load web pages (<code>INTERNET</code>), Collecttify does not request sensitive device permissions or collect, save, or retain personal user data.
+        </p>
+        <div class="pill-row">
+          <span class="pill ok">✓ Only INTERNET Permission</span>
+          <span class="pill ok">✓ No Backend User Database</span>
+          <span class="pill ok">✓ No Account Creation</span>
+          <span class="pill ok">✓ No Personal Data Retention</span>
+        </div>
+      </section>
+
+      <section class="card card-danger">
+        <h2><span class="num">2</span> Zero Tolerance for Child Sexual Abuse and Exploitation (CSAE)</h2>
+        <p>
+          We maintain a strict <strong>zero-tolerance policy</strong> against Child Sexual Abuse Material (CSAM) and Child Sexual Abuse and Exploitation (CSAE). Collecttify strictly prohibits any use of the application or its access points to facilitate, distribute, view, promote, or engage in:
+        </p>
+        <ul>
+          <li>Child sexual abuse material (CSAM) or exploitation of any kind.</li>
+          <li>Grooming, solicitation, sexualization, or harmful targeting of minors.</li>
+          <li>Any content or behavior that endangers the physical, emotional, or digital safety of children and minors.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">3</span> External Platforms & Third-Party WebView Content</h2>
+        <p>
+          Because Collecttify serves solely as a WebView gateway connecting users to 15 external third-party social media platforms:
+        </p>
+        <ul>
+          <li>All interactions, posts, profiles, or communications that occur after opening a third-party platform are governed by that platform's own Terms of Service, Community Guidelines, and Child Safety Policies.</li>
+          <li>Collecttify does not host, moderate, endorse, or control content published on external third-party websites.</li>
+          <li>We strongly encourage parents, guardians, and users to use appropriate device-level parental controls and utilize the official safety reporting tools available directly on each external platform when encountering harmful or abusive material.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">4</span> Permissions & Data Practices</h2>
+        <ul>
+          <li><strong>Permissions:</strong> Collecttify uses only the standard <code>INTERNET</code> permission to load external websites inside WebView. It does not request access to camera, microphone, contacts, location, or local storage for data harvesting.</li>
+          <li><strong>Data Retention:</strong> Collecttify does not collect, store, sell, or maintain any user profiles, browsing histories, or personal records within the app or on any external server operated by the developer.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">5</span> Reporting Concerns & Contact Information</h2>
+        <p>
+          If you become aware of any child safety concern, abuse, exploitation, or policy violation connected to <strong>Collecttify</strong> (<code>com.bahydev.collecttify</code>), please report it immediately to the developer using the contact details below. Reports are reviewed promptly, and we cooperate with relevant authorities and platform compliance requirements where applicable.
+        </p>
+        <div class="contact-box">
+          <div>
+            <p style="margin-bottom:4px; font-weight:700; color:var(--text);">Developer Contact: dev.bahy1@gmail.com</p>
+            <p style="margin-bottom:0; font-size:0.88rem; color:var(--text-muted);">
+              Subject: <code>Child Safety Report - Collecttify (com.bahydev.collecttify)</code>
+            </p>
+          </div>
+          <a class="btn-primary" href="mailto:dev.bahy1@gmail.com?subject=Child%20Safety%20Report%20-%20Collecttify%20(com.bahydev.collecttify)">
+            Report a Concern
+          </a>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">6</span> Compliance Alignment</h2>
+        <p>
+          This statement is published to support transparency and compliance with applicable child safety regulations and platform standards, including Google Play's Child Safety Standards policy and relevant laws prohibiting CSAE and CSAM.
+        </p>
+      </section>
+    </main>
+
+    <!-- ARABIC CONTENT -->
+    <main data-lang="ar">
+      <section class="hero">
+        <div class="badge">● سياسة عدم التسامح المطلق • حماية الأطفال (CSAE / CSAM)</div>
+        <h1>معايير سلامة الأطفال – Collecttify</h1>
+        <p class="subtitle">
+          البيان الرسمي لمعايير سلامة الأطفال والامتثال لتطبيق <strong>Collecttify</strong>، وهو تطبيق خفيف يعتمد على تقنية WebView لتجميع 15 منصة تواصل اجتماعي في شكل أيقونات للوصول السريع دون جمع أو تخزين أي بيانات شخصية للمستخدمين.
+        </p>
+
+        <div class="meta-grid">
+          <div class="meta-item">
+            <div class="meta-label">اسم التطبيق</div>
+            <div class="meta-value">Collecttify</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">معرّف الحزمة (Package Name)</div>
+            <div class="meta-value"><code>com.bahydev.collecttify</code></div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">آخر تحديث</div>
+            <div class="meta-value">17 ديسمبر 2026</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">البريد الإلكتروني للتواصل</div>
+            <div class="meta-value"><a href="mailto:dev.bahy1@gmail.com">dev.bahy1@gmail.com</a></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">1</span> نظرة عامة والغرض من التطبيق</h2>
+        <p>
+          تطبيق <strong>Collecttify</strong> هو تطبيق بوابة خفيف يعمل بتقنية WebView ويقوم بتنظيم 15 موقعاً من مواقع التواصل الاجتماعي على هيئة أيقونات لسهولة الوصول إليها من مكان واحد.
+        </p>
+        <p>
+          لا يمتلك التطبيق أو يدير حسابات مستخدمين خاصة به، ولا يستضيف محتوى من إنشاء المستخدمين، ولا يحتوي على نظام مراسلة أو خوادم لتخزين البيانات. باستثناء إذن الإنترنت الأساسي المطلوب لتحميل الصفحات (<code>INTERNET</code>)، لا يطلب التطبيق أي أذونات حساسة ولا يقوم بجمع أو حفظ بيانات المستخدمين داخل التطبيق.
+        </p>
+        <div class="pill-row">
+          <span class="pill ok">✓ إذن الإنترنت فقط</span>
+          <span class="pill ok">✓ لا توجد قواعد بيانات للمستخدمين</span>
+          <span class="pill ok">✓ لا يتطلب إنشاء حساب</span>
+          <span class="pill ok">✓ لا يتم الاحتفاظ بأي بيانات</span>
+        </div>
+      </section>
+
+      <section class="card card-danger">
+        <h2><span class="num">2</span> سياسة عدم التسامح المطلق مع استغلال وإساءة معاملة الأطفال</h2>
+        <p>
+          نتبنى سياسة <strong>عدم تسامح مطلق</strong> تجاه أي محتوى يتعلق بالاعتداء الجنسي على الأطفال أو استغلالهم (CSAM / CSAE). يُحظر تماماً استخدام التطبيق أو روابطه للقيام بأي مما يلي أو التسهيل له:
+        </p>
+        <ul>
+          <li>نشر أو تداول أو عرض أي مواد تتعلق بالاعتداء الجنسي على الأطفال أو استغلالهم بأي شكل.</li>
+          <li>الاستدراج أو التحريض أو الاستهداف الضار للقُصّر.</li>
+          <li>أي محتوى أو سلوك يهدد السلامة الجسدية أو النفسية أو الرقمية للأطفال والقُصّر.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">3</span> المنصات الخارجية ومحتوى الطرف الثالث</h2>
+        <p>
+          نظراً لأن تطبيق Collecttify يعمل كوسيط عرض (WebView) يربط المستخدم مباشرة بـ 15 منصة تواصل اجتماعي خارجية:
+        </p>
+        <ul>
+          <li>تخضع جميع التفاعلات والمنشورات والمحادثات التي تتم بعد فتح أي منصة خارجية لشروط الخدمة ومعايير المجتمع وسياسات سلامة الأطفال الخاصة بتلك المنصة.</li>
+          <li>لا يتحكم تطبيق Collecttify في المحتوى المنشور على المواقع الخارجية ولا يستضيفه أو يصادق عليه.</li>
+          <li>نشجع أولياء الأمور والمستخدمين على استخدام أدوات الرقابة الأبوية على الأجهزة والاستفادة من أدوات الإبلاغ الرسمية المتوفرة داخل كل منصة اجتماعية خارجية عند مواجهة أي محتوى ضار أو مسيء.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">4</span> الأذونات وسياسة البيانات</h2>
+        <ul>
+          <li><strong>الأذونات:</strong> يعتمد التطبيق فقط على إذن الإنترنت (<code>INTERNET</code>) لتحميل المواقع داخل WebView، ولا يطلب أذونات الكاميرا أو الميكروفون أو جهات الاتصال أو الموقع أو التخزين لجمع البيانات.</li>
+          <li><strong>حفظ البيانات:</strong> لا يقوم التطبيق بجمع أو حفظ أو بيع أي ملفات شخصية أو سجل تصفح أو بيانات مستخدمين داخل التطبيق أو على أي خادم خارجي خاص بالمطور.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">5</span> الإبلاغ عن المخاوف والتواصل</h2>
+        <p>
+          إذا لاحظت أي مخاوف تتعلق بسلامة الأطفال أو أي إساءة أو انتهاك للسياسات مرتبط بتطبيق <strong>Collecttify</strong> (<code>com.bahydev.collecttify</code>)، يُرجى التواصل الفوري مع المطور عبر البريد الإلكتروني التالي. تتم مراجعة البلاغات بسرعة، ونتعاون مع الجهات المعنية ومتطلبات الامتثال للمتجر عند الحاجة.
+        </p>
+        <div class="contact-box">
+          <div>
+            <p style="margin-bottom:4px; font-weight:700; color:var(--text);">بريد المطور: dev.bahy1@gmail.com</p>
+            <p style="margin-bottom:0; font-size:0.88rem; color:var(--text-muted);">
+              عنوان الرسالة: <code>Child Safety Report - Collecttify (com.bahydev.collecttify)</code>
+            </p>
+          </div>
+          <a class="btn-primary" href="mailto:dev.bahy1@gmail.com?subject=Child%20Safety%20Report%20-%20Collecttify%20(com.bahydev.collecttify)">
+            إرسال بلاغ الآن
+          </a>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">6</span> الامتثال القانوني والتنظيمي</h2>
+        <p>
+          تم نشر هذه الصفحة لدعم الشفافية والامتثال لمتطلبات ومعايير سلامة الأطفال المعمول بها، بما في ذلك سياسات معايير سلامة الأطفال في متجر Google Play والقوانين ذات الصلة التي تحظر استغلال الأطفال.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        © 2026 <strong>Collecttify</strong> • 
+        <a href="https://play.google.com/store/apps/details?id=com.bahydev.collecttify" target="_blank" rel="noopener noreferrer">
+          Google Play Store
+        </a>
+        • <a href="mailto:dev.bahy1@gmail.com">dev.bahy1@gmail.com</a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      const html = document.documentElement;
+      const btnEn = document.getElementById('btn-en');
+      const btnAr = document.getElementById('btn-ar');
+
+      if (lang === 'ar') {
+        html.setAttribute('lang', 'ar');
+        html.setAttribute('dir', 'rtl');
+        btnAr.classList.add('active');
+        btnEn.classList.remove('active');
+      } else {
+        html.setAttribute('lang', 'en');
+        html.setAttribute('dir', 'ltr');
+        btnEn.classList.add('active');
+        btnAr.classList.remove('active');
+      }
+    }
+  </script>
+</body>
+</html>
